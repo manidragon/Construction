@@ -152,12 +152,12 @@ export const ProjectDetails: React.FC = () => {
     : (taxRate > 0 && project.contractValue > project.approvedBudget ? (project.contractValue - project.approvedBudget) : 0);
   const effectiveGstMode = project.gstMode || (taxRate === 0 || effectiveGst === 0 ? 'NO_GST' : 'EXCLUSIVE');
 
-  // If taxRate > 0, include GST govt tax in overall site expenses
+  // Option A: Statutory tax liability (GST) tracked separately from operational site costs
   const taxExpense = taxRate > 0 ? (f.taxExpense !== undefined ? f.taxExpense : effectiveGst) : 0;
   const baseActualCost = (f.expensesCost || 0) + (f.materialsCost || 0) + (f.labourCost || 0);
-  const actualCost = f.actualCost !== undefined ? f.actualCost : (baseActualCost + taxExpense);
+  const actualCost = f.actualCost !== undefined ? f.actualCost : baseActualCost;
 
-  // Realized Net Profit = Approved Budget (net scope) - Overall Actual Expenses
+  // Realized Net Profit = Approved Budget (net scope) - Overall Actual Site Expenses
   const computedNetProfit = f.netProfit !== undefined ? f.netProfit : (project.approvedBudget - actualCost);
   const computedNetProfitMargin = f.netProfitMargin !== undefined
     ? f.netProfitMargin

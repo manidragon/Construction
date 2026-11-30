@@ -221,9 +221,9 @@ export const createPurchaseOrder = async (req: Request, res: Response) => {
     let totalTax = 0;
 
     const lineItemsData = items.map((it: any) => {
-      const qty = Number(it.orderQty);
-      const price = Number(it.unitPrice);
-      const taxRate = it.taxPercent !== undefined && it.taxPercent !== '' ? Number(it.taxPercent) : 18.0;
+      const qty = Number(it.orderQty) || 0;
+      const price = Number(it.unitPrice) || 0;
+      const taxRate = it.taxPercent !== undefined && it.taxPercent !== '' && !isNaN(Number(it.taxPercent)) ? Number(it.taxPercent) : 0;
       const lineSubtotal = qty * price;
       const lineTax = (lineSubtotal * taxRate) / 100;
       const lineTotal = lineSubtotal + lineTax;

@@ -1353,7 +1353,7 @@ export const updateProjectMaterial = async (req: Request, res: Response) => {
           : (standardPrice !== undefined && standardPrice !== '' && !isNaN(Number(standardPrice))
               ? Number(standardPrice)
               : lineItem.unitPrice);
-        const taxPercent = lineItem.taxPercent || 18;
+        const taxPercent = lineItem.taxPercent !== undefined && lineItem.taxPercent !== null ? Number(lineItem.taxPercent) : 0;
         const taxAmount = (newOrderQty * newUnitPrice * taxPercent) / 100;
         const totalAmount = newOrderQty * newUnitPrice + taxAmount;
 
@@ -1432,7 +1432,7 @@ export const updateProjectMaterial = async (req: Request, res: Response) => {
               orderQty: oQty,
               receivedQty: rQty,
               unitPrice: price,
-              taxPercent: 18,
+              taxPercent: 0,
               taxAmount: taxA,
               totalAmount: totalA,
             },

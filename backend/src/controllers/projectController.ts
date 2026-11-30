@@ -92,13 +92,14 @@ export const getProjects = async (req: Request, res: Response) => {
         ? 0
         : (p.gstAmount > 0 ? p.gstAmount : (p.contractValue > p.approvedBudget ? (p.contractValue - p.approvedBudget) : Math.round((p.approvedBudget * taxRate) / 100)));
 
-      // When GST > 0, include tax liability in overall project expenses. If No GST / 0%, tax is 0.
+      // Option A: actualCost tracks operational site costs (materials + labour + expenses).
+      // GST is tracked separately as statutory tax liability (taxExpense / gstTaxAmount) and is not counted as site operational expense.
       const taxExpense = (computedGstMode === 'NO_GST' || taxRate === 0) ? 0 : computedGstAmount;
-      const actualCost = expensesCost + materialsCost + labourCost + taxExpense;
+      const actualCost = expensesCost + materialsCost + labourCost;
       const balanceCash = totalReceived - actualCost;
       const remainingContract = Math.max(0, p.contractValue - actualCost);
       const remainingBudget = Math.max(0, p.approvedBudget - actualCost);
-      // Realised net profit is calculated from approved budget (net scope excl. GST) minus overall actual expenses
+      // Realised net profit is calculated from approved budget (net scope excl. GST) minus site operational expenses
       const netProfit = p.approvedBudget - actualCost;
       const netProfitMargin = p.approvedBudget > 0 ? (netProfit / p.approvedBudget) * 100 : 0;
 
@@ -230,13 +231,14 @@ export const getProjectById = async (req: Request, res: Response) => {
       ? 0
       : (project.gstAmount > 0 ? project.gstAmount : (project.contractValue > project.approvedBudget ? (project.contractValue - project.approvedBudget) : Math.round((project.approvedBudget * taxRate) / 100)));
 
-    // When GST > 0, include tax liability in overall project expenses. If No GST / 0%, tax is 0.
+    // Option A: actualCost tracks operational site costs (materials + labour + expenses).
+    // GST is tracked separately as statutory tax liability (taxExpense / gstTaxAmount) and is not counted as site operational expense.
     const taxExpense = (computedGstMode === 'NO_GST' || taxRate === 0) ? 0 : computedGstAmount;
-    const actualCost = materialsCost + labourCost + expensesCost + taxExpense;
+    const actualCost = materialsCost + labourCost + expensesCost;
     const remainingBudget = Math.max(0, project.approvedBudget - actualCost);
     const budgetBurnPercent = project.approvedBudget > 0 ? (actualCost / project.approvedBudget) * 100 : 0;
 
-    // Profitability: Realised net profit is strictly calculated from approved budget (net scope excl. GST) minus overall actual expenses
+    // Profitability: Realised net profit is strictly calculated from approved budget (net scope excl. GST) minus site operational expenses
     const netProfit = project.approvedBudget - actualCost;
     const netProfitMargin = project.approvedBudget > 0 ? (netProfit / project.approvedBudget) * 100 : 0;
 

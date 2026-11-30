@@ -93,7 +93,7 @@ export const Procurement: React.FC = () => {
     deliveryDueDate: '',
     termsConditions: 'Delivery at Site Store A. Test certificate required. Payment 30 days.',
     freightCharges: '0',
-    items: [{ materialId: '', orderQty: '', unitPrice: '', taxPercent: '18' }],
+    items: [{ materialId: '', orderQty: '', unitPrice: '', taxPercent: '0' }],
   });
 
   const [grnForm, setGrnForm] = useState({
@@ -206,7 +206,7 @@ export const Procurement: React.FC = () => {
           deliveryDueDate: '',
           termsConditions: 'Delivery at Site Store A. Test certificate required. Payment 30 days.',
           freightCharges: '0',
-          items: [{ materialId: '', orderQty: '', unitPrice: '', taxPercent: '18' }],
+          items: [{ materialId: '', orderQty: '', unitPrice: '', taxPercent: '0' }],
         });
         fetchData();
       }
@@ -1119,7 +1119,7 @@ export const Procurement: React.FC = () => {
                     onClick={() => {
                       setPoForm({
                         ...poForm,
-                        items: [...poForm.items, { materialId: '', orderQty: '1', unitPrice: '', taxPercent: '18' }],
+                        items: [...poForm.items, { materialId: '', orderQty: '1', unitPrice: '', taxPercent: '0' }],
                       });
                     }}
                     className="text-[11px] font-bold text-amber-600 hover:text-amber-700 flex items-center space-x-1 cursor-pointer"
@@ -1175,7 +1175,7 @@ export const Procurement: React.FC = () => {
                           updated[index].materialId = e.target.value;
                           if (sel) {
                             updated[index].unitPrice = String(sel.standardPrice);
-                            updated[index].taxPercent = String(sel.taxPercent);
+                            updated[index].taxPercent = '0';
                           }
                           setPoForm({ ...poForm, items: updated });
                         }}
@@ -1261,7 +1261,7 @@ export const Procurement: React.FC = () => {
                 poForm.items.forEach((it) => {
                   const qty = Number(it.orderQty) || 0;
                   const price = Number(it.unitPrice) || 0;
-                  const taxPct = it.taxPercent !== '' && it.taxPercent !== undefined ? Number(it.taxPercent) : 18;
+                  const taxPct = it.taxPercent !== '' && it.taxPercent !== undefined && !isNaN(Number(it.taxPercent)) ? Number(it.taxPercent) : 0;
                   const lineSubtotal = qty * price;
                   const lineTax = (lineSubtotal * taxPct) / 100;
                   poSubtotal += lineSubtotal;
@@ -1625,7 +1625,7 @@ export const Procurement: React.FC = () => {
                           updated[index].materialId = e.target.value;
                           if (sel) {
                             updated[index].unitPrice = String(sel.standardPrice);
-                            updated[index].taxPercent = String(sel.taxPercent);
+                            updated[index].taxPercent = '0';
                           }
                           setEditPoForm({ ...editPoForm, items: updated });
                         }}
