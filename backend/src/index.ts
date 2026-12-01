@@ -78,7 +78,7 @@ app.use((err: any, req: express.Request, res: express.Response, next: express.Ne
 
 const server = app.listen(PORT, () => {
   console.log(`=======================================================`);
-  console.log(`🏗️  ApexBuild ERP Backend Server running on port ${PORT}`);
+  console.log(`🏗️  NearLook Construction CRM Backend Server running on port ${PORT}`);
   console.log(`   Health check: http://localhost:${PORT}/health`);
   console.log(`   Environment:  ${process.env.NODE_ENV || 'development'}`);
   console.log(`=======================================================`);

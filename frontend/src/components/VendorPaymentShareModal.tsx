@@ -183,7 +183,7 @@ export const VendorPaymentShareModal: React.FC<VendorPaymentShareModalProps> = (
       `✅ *Total Amount Disbursed to Date:* ${totalPaidFormatted}\n` +
       `⏳ *Remaining Balance Payable:* ${balanceFormatted}\n` +
       `-------------------------------------------\n\n` +
-      `This is an electronically generated payment advice from ApexBuild ERP. Please verify credit in your bank account.`
+      `This is an electronically generated payment advice from NearLook Construction CRM. Please verify credit in your bank account.`
     );
   };
 
@@ -398,7 +398,7 @@ export const VendorPaymentShareModal: React.FC<VendorPaymentShareModalProps> = (
             <div className="border-2 border-slate-800 p-8 rounded-xl space-y-6 max-w-3xl mx-auto">
               <div className="flex justify-between items-start border-b-2 border-slate-800 pb-4">
                 <div>
-                  <h1 className="text-2xl font-black text-slate-900">APEXBUILD INFRASTRUCTURE</h1>
+                  <h1 className="text-2xl font-black text-slate-900">NEARLOOK CONSTRUCTION CRM</h1>
                   <p className="text-xs text-slate-600">Site Operations, Civil & Interior Procurement</p>
                 </div>
                 <div className="text-right">

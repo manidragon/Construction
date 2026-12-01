@@ -12,7 +12,6 @@ import {
   MapPin,
   Eye,
   EyeOff,
-  HardHat,
   CheckCircle2,
   AlertCircle,
   Copy,
@@ -115,6 +114,15 @@ export const SelfServeSignup: React.FC = () => {
       <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center z-10 px-4">
+        <div className="flex justify-center mb-4">
+          <div className="bg-white rounded-2xl px-3.5 py-1.5 shadow-xl inline-flex items-center justify-center">
+            <img
+              src="/nearlook-logo.png"
+              alt="Nearlook Mart Pvt Ltd"
+              className="h-9 w-auto object-contain"
+            />
+          </div>
+        </div>
         <div className="inline-flex items-center space-x-2 bg-indigo-500/10 border border-indigo-500/30 px-3 py-1 rounded-full text-indigo-300 text-xs font-semibold mb-4">
           <Sparkles className="w-3.5 h-3.5 text-amber-300" />
           <span>14-Day Free Trial • No Credit Card Required</span>
@@ -368,8 +376,12 @@ export const SelfServeSignup: React.FC = () => {
             {/* Header / Emblem */}
             <div className="relative text-center mb-5">
               <div className="inline-flex relative mb-3">
-                <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-amber-500 to-amber-600 flex items-center justify-center text-slate-950 shadow-xl shadow-amber-500/30">
-                  <HardHat className="w-9 h-9 stroke-[2.2]" />
+                <div className="bg-white rounded-2xl px-4 py-2 flex items-center justify-center shadow-xl shadow-amber-500/20">
+                  <img
+                    src="/nearlook-logo.png"
+                    alt="Nearlook Mart Pvt Ltd"
+                    className="h-11 w-auto object-contain"
+                  />
                 </div>
                 <div className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-emerald-500 border-2 border-slate-900 flex items-center justify-center text-white shadow-md">
                   <PartyPopper className="w-4 h-4" />

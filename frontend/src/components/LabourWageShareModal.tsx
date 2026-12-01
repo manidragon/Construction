@@ -154,7 +154,7 @@ export const LabourWageShareModal: React.FC<LabourWageShareModalProps> = ({
       `✅ *Total Wages Paid to Date:* ${formatCurrency(totalDisbursedToDate)}\n` +
       `⏳ *Remaining Wage Balance Due:* ${formatCurrency(remainingBalance)}\n` +
       `-------------------------------------------\n\n` +
-      `Official wage disbursement recorded on ApexBuild ERP Site System.`
+      `Official wage disbursement recorded on NearLook Construction CRM Site System.`
     );
   };
 
@@ -372,7 +372,7 @@ export const LabourWageShareModal: React.FC<LabourWageShareModalProps> = ({
             <div className="border-2 border-slate-800 p-8 rounded-xl space-y-6 max-w-3xl mx-auto">
               <div className="flex justify-between items-start border-b-2 border-slate-800 pb-4">
                 <div>
-                  <h1 className="text-2xl font-black text-slate-900">APEXBUILD INFRASTRUCTURE</h1>
+                  <h1 className="text-2xl font-black text-slate-900">NEARLOOK CONSTRUCTION CRM</h1>
                   <p className="text-xs text-slate-600">Site Workforce & Subcontractor Wage Settlement</p>
                 </div>
                 <div className="text-right">

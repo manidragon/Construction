@@ -482,13 +482,17 @@ export const SuperAdmin: React.FC = () => {
       {/* Standalone Vendor Operator Navigation Strip */}
       <div className="bg-slate-900/90 border border-indigo-900/40 p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3 shadow-lg">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-amber-500 flex items-center justify-center text-white font-black shadow-md shadow-indigo-950/50">
-            <ShieldCheck className="w-5 h-5" />
+          <div className="bg-white rounded-xl px-2.5 py-1 flex items-center justify-center shadow-md shadow-indigo-950/50 shrink-0">
+            <img
+              src="/nearlook-logo.png"
+              alt="Nearlook Mart Pvt Ltd"
+              className="h-7 w-auto object-contain"
+            />
           </div>
           <div>
             <div className="flex items-center gap-2">
               <span className="font-extrabold text-sm tracking-wide text-white">
-                APEXBUILD <span className="text-indigo-400">SAAS CONTROL CENTER</span>
+                NearLook Construction CRM <span className="text-indigo-400">SAAS CONTROL CENTER</span>
               </span>
               <span className="text-[10px] px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 font-bold uppercase">
                 Platform Super Admin

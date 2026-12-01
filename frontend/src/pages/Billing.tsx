@@ -1573,7 +1573,7 @@ export const Billing: React.FC = () => {
                 ) : null}
                 <div>
                   <h2 className="text-xl font-black text-slate-900">
-                    {user?.company?.name || user?.company?.companyName || 'APEX BUILDTECH & INFRASTRUCTURE PVT. LTD.'}
+                    {user?.company?.name || user?.company?.companyName || 'NEARLOOK CONSTRUCTION CRM'}
                   </h2>
                   <p className="text-xs text-slate-500">
                     {user?.company?.gstin ? `GSTIN: ${user.company.gstin} • ` : ''}

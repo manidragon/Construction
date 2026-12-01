@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import {
-  HardHat,
   Lock,
   Mail,
   ArrowRight,
@@ -55,15 +54,16 @@ export const Login: React.FC = () => {
       {/* Header */}
       <header className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between border-b border-slate-800/80">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-amber-600 flex items-center justify-center text-slate-950 shadow-lg shadow-amber-500/20 font-black">
-            <HardHat className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.2]" />
+          <div className="bg-white rounded-xl px-2.5 py-1 flex items-center justify-center shadow-lg shadow-amber-500/10 shrink-0">
+            <img
+              src="/nearlook-logo.png"
+              alt="Nearlook Mart Pvt Ltd"
+              className="h-8 sm:h-9 w-auto object-contain"
+            />
           </div>
           <div>
-            <div className="text-lg sm:text-xl font-black tracking-tight text-white flex items-center gap-2">
-              APEX<span className="text-amber-500">BUILD</span>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 uppercase tracking-widest hidden sm:inline-block">
-                ERP Enterprise
-              </span>
+            <div className="text-base sm:text-lg font-black tracking-tight text-white">
+              NearLook <span className="text-amber-500">Construction CRM</span>
             </div>
             <p className="text-[10px] sm:text-[11px] text-slate-400">Civil & Infrastructure Engineering Operations</p>
           </div>
@@ -186,7 +186,14 @@ export const Login: React.FC = () => {
 
       {/* Footer */}
       <footer className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 py-3 text-center text-[11px] text-slate-500 border-t border-slate-900 flex flex-wrap items-center justify-center gap-2 mb-2">
-        <span>ApexBuild Infra ERP Platform • Double-Entry Accounting Engine • Construction & Interior Operations</span>
+        <span>NearLook Construction CRM • Double-Entry Accounting Engine • Construction & Interior Operations</span>
+        <span className="hidden sm:inline text-slate-700">|</span>
+        <span className="text-slate-400">
+          For any assistance call this number:{' '}
+          <a href="tel:7888744401" className="text-amber-400 hover:text-amber-300 font-semibold transition">
+            7888744401
+          </a>
+        </span>
         <span className="hidden sm:inline text-slate-700">|</span>
         <Link to="/platform-admin/login" className="text-slate-400 hover:text-indigo-400 font-semibold transition">
           SaaS Platform Operator Portal ↗

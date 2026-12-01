@@ -253,7 +253,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
       >
         {/* Mobile Header */}
         <div className="lg:hidden shrink-0 flex items-center justify-between p-4 border-b border-slate-800 text-white">
-          <span className="font-extrabold text-base tracking-wide text-white">APEX<span className="text-amber-400">BUILD</span></span>
+          <div className="bg-white rounded-xl px-2.5 py-1 flex items-center justify-center shadow-sm">
+            <img
+              src="/nearlook-logo.png"
+              alt="Nearlook Mart Pvt Ltd"
+              className="h-7 w-auto object-contain"
+            />
+          </div>
           <button onClick={onClose} className="p-1 rounded-md hover:bg-slate-800 text-slate-400">
             <X className="w-5 h-5" />
           </button>

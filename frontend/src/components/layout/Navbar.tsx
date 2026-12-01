@@ -3,7 +3,6 @@ import { useAuth } from '../../context/AuthContext';
 import { useProject } from '../../context/ProjectContext';
 import {
   Building2,
-  HardHat,
   LogOut,
   Menu,
   Sparkles,
@@ -77,7 +76,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, onOpenAI }) => 
   };
 
   const roleInfo = getRoleBadge(user?.role);
-  const companyName = user?.company?.companyName || user?.company?.name || 'ApexBuild Construction';
+  const companyName = user?.company?.companyName || user?.company?.name || 'NearLook Construction CRM';
   const companyCode = user?.company?.code || '';
 
   return (
@@ -93,12 +92,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, onOpenAI }) => 
         </button>
 
         <div className="flex items-center space-x-2.5">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-500 to-amber-400 flex items-center justify-center text-slate-950 font-black shadow-sm shadow-amber-500/20 shrink-0">
-            <HardHat className="w-5 h-5" />
+          <div className="bg-white rounded-xl px-2 py-1 flex items-center justify-center shadow-sm shrink-0">
+            <img
+              src="/nearlook-logo.png"
+              alt="Nearlook Mart Pvt Ltd"
+              className="h-7 sm:h-8 w-auto object-contain"
+            />
           </div>
           <div className="hidden xs:block">
             <div className="flex items-center space-x-2">
-              <span className="font-extrabold text-base tracking-wide text-white">APEX<span className="text-amber-400">BUILD</span></span>
               <span className="bg-amber-400/20 text-amber-300 border border-amber-400/30 text-[10px] px-1.5 py-0.5 rounded font-mono font-semibold uppercase">
                 ERP
               </span>

@@ -203,7 +203,7 @@ export const ReceiptShareModal: React.FC<ReceiptShareModalProps> = ({
       `We gratefully acknowledge the receipt of your payment. Thank you for your continued trust and partnership.\n\n` +
       `Warm regards,\n` +
       `*Accounts & Finance Department*\n` +
-      `ApexBuild Construction Pvt. Ltd.`
+      `NearLook Construction CRM`
     );
   };
 
@@ -302,9 +302,9 @@ export const ReceiptShareModal: React.FC<ReceiptShareModalProps> = ({
           <div style="display: flex; align-items: center; gap: 14px;">
             ${user?.company?.logo ? `<img src="${user.company.logo}" style="max-height: 52px; max-width: 130px; object-fit: contain; border-radius: 6px;" />` : ''}
             <div>
-              <h1 class="company-title">${user?.company?.name || user?.company?.companyName || 'ApexBuild Construction Pvt. Ltd.'}</h1>
+              <h1 class="company-title">${user?.company?.name || user?.company?.companyName || 'NearLook Construction CRM'}</h1>
               <p class="company-sub">${user?.company?.gstin ? `GSTIN: ${user.company.gstin} • ` : ''}${user?.company?.address || 'Bangalore, Karnataka, India'}</p>
-              <p class="company-sub">Phone: ${user?.company?.phone || '+91 80 2841 2345'} • Email: ${user?.company?.email || user?.email || 'finance@apexbuild.in'}</p>
+              <p class="company-sub">Phone: ${user?.company?.phone || '+91 80 2841 2345'} • Email: ${user?.company?.email || user?.email || 'finance@nearlook.com'}</p>
             </div>
           </div>
           <div class="receipt-badge-box">
@@ -386,11 +386,11 @@ export const ReceiptShareModal: React.FC<ReceiptShareModalProps> = ({
 
         <div class="signatures">
           <div class="sig-box">Accounts Officer / Cashier</div>
-          <div class="sig-box">Authorized Signatory (ApexBuild Construction)</div>
+          <div class="sig-box">Authorized Signatory (NearLook Construction CRM)</div>
         </div>
 
         <div class="footer">
-          <span>ApexBuild ERP Financial Engine • Voucher Ref: ${receipt.receiptNumber}</span>
+          <span>NearLook Construction CRM Financial Engine • Voucher Ref: ${receipt.receiptNumber}</span>
           <span>System Generated Electronic Receipt</span>
         </div>
 

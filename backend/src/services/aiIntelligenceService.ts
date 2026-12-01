@@ -79,7 +79,7 @@ export function getConstructionConceptAnswer(lower: string): AIActionResponse | 
         `4. **Tax Structure (GST 18%):** Explicitly stated as **Exclusive** (+18% added at billing) or **Inclusive** (18% embedded in rates).\n` +
         `5. **Payment Schedule Milestones:** Advance booking percentage, structural completion, MEP sign-off, and final handover.\n` +
         `6. **Validity & Terms:** Validity duration (typically 15-30 days due to fluctuating raw material prices) and penalty clauses.\n\n` +
-        `💡 *In ApexBuild ERP, manage client proposals under **Sales & Client Commercials > Client Quotations**.*`,
+        `💡 *In NearLook Construction CRM, manage client proposals under **Sales & Client Commercials > Client Quotations**.*`,
       actionTaken: 'CONCEPT_EXPLANATION',
       suggestedPrompts: [
         'How to create a Client Quotation?',
@@ -103,7 +103,7 @@ export function getConstructionConceptAnswer(lower: string): AIActionResponse | 
         `• **Unit of Measurement:** SQFT, RFT, CUM (m³), MT (Metric Ton), or Lumpsum (LS).\n` +
         `• **Estimated Quantity:** Precise takeoff calculated from architectural, structural, and MEP working drawings.\n` +
         `• **Internal Unit Cost:** The contractor's true internal procurement and fabrication cost.\n` +
-        `• **Task Linkage:** In ApexBuild ERP, every BOQ item is tied directly to project site tasks, enabling real-time cost-to-complete and variance tracking.\n\n` +
+        `• **Task Linkage:** In NearLook Construction CRM, every BOQ item is tied directly to project site tasks, enabling real-time cost-to-complete and variance tracking.\n\n` +
         `💡 *Access and manage internal costing under **Site Engineering & Ops > Internal BOQ (Company)**.*`,
       actionTaken: 'CONCEPT_EXPLANATION',
       suggestedPrompts: [
@@ -133,7 +133,7 @@ export function getConstructionConceptAnswer(lower: string): AIActionResponse | 
         `   • **Mobilization Advance Recovery:** Pro-rata deduction to amortize initial advances.\n` +
         `   • **TDS (Tax Deducted at Source):** **1%** (Individual/HUF) or **2%** (Company) under Section 194C.\n` +
         `4. **Net Payable Amount:** Gross amount minus deductions, plus applicable GST (18%).\n\n` +
-        `💡 *In ApexBuild ERP, create and manage RA Bills under **Accounts & Billing > Client Invoices & RA Bills**.*`,
+        `💡 *In NearLook Construction CRM, create and manage RA Bills under **Accounts & Billing > Client Invoices & RA Bills**.*`,
       actionTaken: 'CONCEPT_EXPLANATION',
       suggestedPrompts: [
         'What is retention money?',
@@ -153,7 +153,7 @@ export function getConstructionConceptAnswer(lower: string): AIActionResponse | 
         `• **Safeguard:** Ensures the contractor rectifies any structural defects, poor craftsmanship, or plumbing/electrical failures.\n` +
         `• **Defect Liability Period (DLP):** Typically lasts **12 months** post Virtual Completion Certificate (VCC).\n` +
         `• **Release Schedule:** Usually 50% released upon Handover / Occupancy Certificate, and the remaining 50% released at the end of the 12-month DLP.\n\n` +
-        `💡 *In ApexBuild ERP, every invoice automatically calculates and tracks retention balances.*`,
+        `💡 *In NearLook Construction CRM, every invoice automatically calculates and tracks retention balances.*`,
       actionTaken: 'CONCEPT_EXPLANATION',
       suggestedPrompts: [
         'What is an RA Bill?',
@@ -173,7 +173,7 @@ export function getConstructionConceptAnswer(lower: string): AIActionResponse | 
         `• **2% TDS:** When the contractor is a **Company, Partnership Firm, or LLP**.\n` +
         `• **Threshold:** Single contract > ₹30,000, or aggregate billings exceeding ₹1,00,000 in a financial year.\n` +
         `• **Form 16A:** The client issues Form 16A quarterly, which your accountant credits against annual corporate income tax.\n\n` +
-        `💡 *ApexBuild ERP accounts for TDS deductions automatically in every invoice calculation.*`,
+        `💡 *NearLook Construction CRM accounts for TDS deductions automatically in every invoice calculation.*`,
       actionTaken: 'CONCEPT_EXPLANATION',
       suggestedPrompts: [
         'What is an RA Bill?',
@@ -198,7 +198,7 @@ export function getConstructionConceptAnswer(lower: string): AIActionResponse | 
         `3. **Weather & Site Conditions:** Rain, power outages, material stockouts affecting critical path.\n` +
         `4. **Material Inflow & Consumption:** Cement bags unloaded, steel rebar consumed.\n` +
         `5. **Site Geo-Tagged Photos:** Visual evidence of work quality and safety compliance.\n\n` +
-        `💡 *In ApexBuild ERP, log and view daily reports under **Site Engineering & Ops > Daily Site Reports (DPR)**.*`,
+        `💡 *In NearLook Construction CRM, log and view daily reports under **Site Engineering & Ops > Daily Site Reports (DPR)**.*`,
       actionTaken: 'CONCEPT_EXPLANATION',
       suggestedPrompts: [
         'How to submit a Daily Progress Report (DPR)?',
@@ -219,7 +219,7 @@ export function getConstructionConceptAnswer(lower: string): AIActionResponse | 
         `• **Trade Classification:** Mason, Carpenter, Barbender, Electrician, Plumber, Painter, Helper.\n` +
         `• **Overtime Tracking:** Normal 8-hour shift vs. overtime hours (paid at 1.5x regular wage rate).\n` +
         `• **Wage Liability:** Calculates weekly or daily cash wage payables and advances disbursed.\n\n` +
-        `💡 *In ApexBuild ERP, access the live muster roll under **Workforce & Muster > Labour Muster Roll**.*`,
+        `💡 *In NearLook Construction CRM, access the live muster roll under **Workforce & Muster > Labour Muster Roll**.*`,
       actionTaken: 'CONCEPT_EXPLANATION',
       suggestedPrompts: [
         'How to mark worker attendance in muster roll?',
@@ -238,7 +238,7 @@ export function getConstructionConceptAnswer(lower: string): AIActionResponse | 
     return {
       message:
         `📋 **Office Staff Attendance & Leave Deduction (LOP) Architecture**\n\n` +
-        `In ApexBuild ERP, salaried office staff compensation is calculated with a strict statutory formula:\n\n` +
+        `In NearLook Construction CRM, salaried office staff compensation is calculated with a strict statutory formula:\n\n` +
         `1. **Standard Monthly Working Days:** By default **26 days** (excludes 4 Sunday off-days).\n` +
         `2. **Daily Salary Rate:**\n` +
         `   $$\\text{Daily Rate} = \\frac{\\text{Fixed Monthly CTC}}{\\text{Standard Working Days (26)}}$$\n` +
@@ -272,7 +272,7 @@ export function getConstructionConceptAnswer(lower: string): AIActionResponse | 
         `1. **Variation Order Request (VOR):** Raised before work begins on site.\n` +
         `2. **Rate Approval:** Rate must be signed off by the client in writing; never execute variations verbally.\n` +
         `3. **Billing Integration:** Billed separately as an extra milestone or supplemental RA Bill.\n\n` +
-        `💡 *ApexBuild ERP maintains a dedicated register for variations and change orders to eliminate billing disputes.*`,
+        `💡 *NearLook Construction CRM maintains a dedicated register for variations and change orders to eliminate billing disputes.*`,
       actionTaken: 'CONCEPT_EXPLANATION',
       suggestedPrompts: [
         'Show scope variations and change orders for Bakery',
@@ -286,8 +286,8 @@ export function getConstructionConceptAnswer(lower: string): AIActionResponse | 
   if (lower.includes('multi tenan') || lower.includes('how do trial') || lower.includes('trial period')) {
     return {
       message:
-        `🏢 **Multi-Tenancy & Trial Management in ApexBuild ERP**\n\n` +
-        `ApexBuild ERP provides enterprise-grade **multi-tenancy isolation**:\n\n` +
+        `🏢 **Multi-Tenancy & Trial Management in NearLook Construction CRM**\n\n` +
+        `NearLook Construction CRM provides enterprise-grade **multi-tenancy isolation**:\n\n` +
         `• **Data Isolation:** Every company operates within an isolated tenant partition identified by a unique \`tenantId\`. One company can never access another company's projects, finances, or leads.\n` +
         `• **14-Day Free Trial:** New signups receive full access to all features (Quotations, Projects, BOQ, Muster, Billing, Payroll, WhatsApp).\n` +
         `• **Super Admin Portal:** Accessible at \`/superadmin\` for team administrators to view system health, activate accounts, change plans, or grant 14-day trial extensions.\n` +
@@ -313,7 +313,7 @@ export function getConstructionConceptAnswer(lower: string): AIActionResponse | 
     return {
       message:
         `💬 **WhatsApp Meta Cloud API Integration**\n\n` +
-        `ApexBuild ERP integrates directly with Meta Cloud WhatsApp Business Platform to automate outbound communications:\n\n` +
+        `NearLook Construction CRM integrates directly with Meta Cloud WhatsApp Business Platform to automate outbound communications:\n\n` +
         `1. **Quotation Dispatch:** 1-click sharing of commercial proposals directly to client WhatsApp.\n` +
         `2. **Daily Site DPRs:** Automated daily summary sent to property owners with progress percentage.\n` +
         `3. **Payment Reminders:** Automated alerts for pending RA bills and milestone dues.\n` +
@@ -355,7 +355,7 @@ export function getERPWorkflowHowToGuide(lower: string): AIActionResponse | null
   if (lower.includes('quotation') || lower.includes('quote') || lower.includes('proposal')) {
     return {
       message:
-        `📋 **How to Create & Dispatch a Client Quotation in ApexBuild ERP**\n\n` +
+        `📋 **How to Create & Dispatch a Client Quotation in NearLook Construction CRM**\n\n` +
         `Follow these simple steps to build a professional client proposal:\n\n` +
         `1. **Navigate:** Open the left navigation sidebar and click **Sales & Client Commercials > Client Quotations**.\n` +
         `2. **Initiate:** Click the **"+ New Quotation"** button at the top right.\n` +
@@ -526,7 +526,7 @@ export function getERPWorkflowHowToGuide(lower: string): AIActionResponse | null
     return {
       message:
         `👑 **How to Manage Companies & Extend Trials (Super Admin)**\n\n` +
-        `1. **Log In as Super Admin:** Sign in using your Super Admin credentials (\`superadmin@apexbuild.com\`).\n` +
+        `1. **Log In as Super Admin:** Sign in using your Super Admin credentials (\`superadmin@nearlook.com\`).\n` +
         `2. **Open Super Admin Console:** Click the **Super Admin** link or navigate to \`/superadmin\`.\n` +
         `3. **View Tenant Companies:** Review the list of all registered construction and interior businesses, their trial countdowns, and active user counts.\n` +
         `4. **Extend Trial:** Click the **"Extend Trial (+14 Days)"** button next to any tenant company.\n` +
@@ -575,7 +575,7 @@ export function getConversationalResponse(lower: string): AIActionResponse | nul
 
   return {
     message:
-      `👋 **Hello! I am your ApexBuild AI Construction & Interior ERP Copilot.**\n\n` +
+      `👋 **Hello! I am your NearLook Construction CRM AI Copilot.**\n\n` +
       `I am deeply connected to your live company database and can answer questions or execute workflow actions across all modules:\n\n` +
       `### 1. 💼 Sales, Leads & Commercials\n` +
       `• *"Show all active leads in sales pipeline"* (stages, budget brackets, conversion rates)\n` +
@@ -685,7 +685,7 @@ export async function handleQuotationQuery(cleanPrompt: string, user?: any): Pro
 
     const shareText = encodeURIComponent(
       `Hello ${matched.clientName},\n\n` +
-      `Here is your commercial quotation ${matched.quotationNumber} from ApexBuild Construction & Interiors.\n` +
+      `Here is your commercial quotation ${matched.quotationNumber} from NearLook Construction CRM.\n` +
       `• Project Type: ${matched.projectType.replace(/_/g, ' ')}\n` +
       `• Total Amount: ${formatINR(matched.totalAmount)}\n` +
       `• Validity: ${formatDateStr(matched.validUntil)}\n\n` +
@@ -1199,7 +1199,7 @@ export async function handleTenantQuery(cleanPrompt: string, user?: any): Promis
       prisma.project.count(),
     ]);
 
-    let msg = `👑 **ApexBuild Enterprise Super Admin Console Overview**\n\n`;
+    let msg = `👑 **NearLook Construction CRM Super Admin Console Overview**\n\n`;
     msg += `• **Total Tenant Companies:** **${companies.length}**\n`;
     msg += `• **Total System Users:** **${totalUsers}**\n`;
     msg += `• **Total Projects Managed:** **${totalProjects}**\n\n`;
@@ -1452,7 +1452,7 @@ export async function searchEntitiesFallback(cleanPrompt: string, user?: any): P
   // NEVER dump cash-in-hand ₹0!
   return {
     message:
-      `🤖 **ApexBuild AI ERP Copilot**\n\n` +
+      `🤖 **NearLook Construction CRM AI Copilot**\n\n` +
       `I couldn't locate a specific record matching *"${cleanPrompt.slice(0, 80)}"*, but here is how I can assist you across your ERP:\n\n` +
       `### 🔍 Common Inquiries & Actions You Can Ask Me:\n` +
       `• **Commercial & Proposals:** *"What is the difference between BOQ and quotation?"* or *"Show all recent client quotations"*\n` +
@@ -1637,7 +1637,7 @@ export async function queryUniversalERPEngine(cleanPrompt: string, user?: any): 
     }
 
     // Staff Directory Table
-    let msg = `🏢 **ApexBuild Office Staff Directory & Fixed Salary Structure**\n\n`;
+    let msg = `🏢 **NearLook Construction CRM Office Staff Directory & Fixed Salary Structure**\n\n`;
     msg += `| Code | Name | Role Category | Designation | Monthly CTC | Basic (50%) | Working Days | Paid Leaves |\n`;
     msg += `| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n`;
 
@@ -1734,7 +1734,7 @@ export async function queryUniversalERPEngine(cleanPrompt: string, user?: any): 
     }
 
     // Projects summary table
-    let msg = `🏗️ **ApexBuild All Active Construction Projects Performance**\n\n`;
+    let msg = `🏗️ **NearLook Construction CRM All Active Projects Performance**\n\n`;
     msg += `| Code | Project Name | Client | Contract Value | Total Billed | Collected | Direct Expenses | Net Margin |\n`;
     msg += `| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n`;
 

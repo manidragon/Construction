@@ -743,7 +743,7 @@ export const OfficeManagement: React.FC = () => {
   // Share corporate summary to WhatsApp
   const handleShareSummaryWhatsApp = () => {
     const s = summary;
-    const msg = `🏢 *APEXBUILD CORPORATE FINANCIAL & LEDGER SUMMARY*
+    const msg = `🏢 *NEARLOOK CONSTRUCTION CRM CORPORATE FINANCIAL & LEDGER SUMMARY*
 📅 Date: ${new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
 
 💰 *REVENUE & COLLECTIONS:*
@@ -764,7 +764,7 @@ export const OfficeManagement: React.FC = () => {
 • 💵 Cash in Hand: *${formatCurrency(s.cashInHand)}*
 • 🏛️ Bank Account Balance: *${formatCurrency(s.bankBalance)}*
 
-_Generated automatically via ApexBuild ERP_`;
+_Generated automatically via NearLook Construction CRM_`;
 
     window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
   };

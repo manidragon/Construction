@@ -2125,7 +2125,7 @@ export const Quotations: React.FC = () => {
                   ) : null}
                   <div>
                     <h1 className="text-xl font-black text-slate-900 tracking-tight">
-                      {user?.company?.name || user?.company?.companyName || 'APEXBUILD INTERIORS & INFRA'}
+                      {user?.company?.name || user?.company?.companyName || 'NEARLOOK CONSTRUCTION CRM'}
                     </h1>
                     <p className="text-slate-500 text-[11px] mt-0.5">
                       Civil Construction, Turnkey Interiors & Commercial Fitouts

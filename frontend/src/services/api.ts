@@ -239,7 +239,7 @@ class ApiService {
     const url = window.URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `ApexBuild_Tally_Import_${new Date().toISOString().slice(0, 10)}.xml`;
+    a.download = `NearLook_Construction_CRM_Tally_Import_${new Date().toISOString().slice(0, 10)}.xml`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -256,7 +256,7 @@ class ApiService {
     const url = window.URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `ApexBuild_DayBook_${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `NearLook_Construction_CRM_DayBook_${new Date().toISOString().slice(0, 10)}.csv`;
     document.body.appendChild(a);
     a.click();
     a.remove();

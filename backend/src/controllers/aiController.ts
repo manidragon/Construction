@@ -345,7 +345,7 @@ export const executeActionPayload = async (req: Request, res: Response, payload:
       `We have received ${formatINR(amount)} via ${paymentMethod} for project *${targetProj.name}*.\n` +
       `Receipt Ref: ${createdReceipt.receiptNumber}\n` +
       (openInv ? `Linked Bill: ${openInv.invoiceNumber} | Remaining Due: ${formatINR(Math.max(0, openInv.balanceDue - amount))}\n\n` : '\n') +
-      `ApexBuild Financial Engine`
+      `NearLook Construction CRM Financial Engine`
     );
     const clientPhone = targetProj.clientContact?.replace(/\D/g, '') || '';
     const waUrl = clientPhone ? `https://wa.me/${clientPhone}?text=${waText}` : `https://wa.me/?text=${waText}`;
@@ -3834,7 +3834,7 @@ export const processAIPrompt = async (req: Request, res: Response) => {
       const totalCollections = receipts.reduce((s, r) => s + r.amount, 0);
 
       const updateText =
-        `📢 *ApexBuild Corporate Operational & Financial Update*\n` +
+        `📢 *NearLook Construction CRM Operational & Financial Update*\n` +
         `Target: *${recipient}*\n` +
         `Date: ${new Date().toLocaleDateString('en-IN')}\n\n` +
         `🏗️ *Active Projects:* ${allProjects.length}\n` +
@@ -3842,7 +3842,7 @@ export const processAIPrompt = async (req: Request, res: Response) => {
         `\n\n💰 *Recent Collections:* ${formatINR(totalCollections)}\n` +
         `Status: All sites operational. Zero safety non-conformities reported.\n\n` +
         `Warm regards,\n` +
-        `ApexBuild Construction Enterprise ERP`;
+        `NearLook Construction CRM`;
 
       const waUrl = `https://wa.me/?text=${encodeURIComponent(updateText)}`;
 

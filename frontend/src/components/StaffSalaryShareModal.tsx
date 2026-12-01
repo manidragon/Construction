@@ -154,7 +154,7 @@ export const StaffSalaryShareModal: React.FC<StaffSalaryShareModalProps> = ({
       `✅ *Total Disbursed to Date:* ${formatCurrency(totalDisbursedToDate)}\n` +
       `⏳ *Balance Remaining for Month:* ${formatCurrency(remainingBalance)}\n` +
       `-------------------------------------------\n\n` +
-      `This is an electronically generated salary voucher from ApexBuild ERP. Please verify credit in your registered bank account.`
+      `This is an electronically generated salary voucher from NearLook Construction CRM. Please verify credit in your registered bank account.`
     );
   };
 
@@ -369,7 +369,7 @@ export const StaffSalaryShareModal: React.FC<StaffSalaryShareModalProps> = ({
             <div className="border-2 border-slate-800 p-8 rounded-xl space-y-6 max-w-3xl mx-auto">
               <div className="flex justify-between items-start border-b-2 border-slate-800 pb-4">
                 <div>
-                  <h1 className="text-2xl font-black text-slate-900">APEXBUILD INFRASTRUCTURE</h1>
+                  <h1 className="text-2xl font-black text-slate-900">NEARLOOK CONSTRUCTION CRM</h1>
                   <p className="text-xs text-slate-600">Corporate HR & Staff Payroll Operations</p>
                 </div>
                 <div className="text-right">

@@ -60,7 +60,7 @@ const ACTIVE_SESSION_KEY = 'apexbuild_ai_active_session_id_v2';
 const DEFAULT_WELCOME_MESSAGE: ChatMessage = {
   id: 'welcome-init',
   sender: 'bot',
-  text: `👋 **Welcome to ApexBuild AI Construction & Interior ERP Copilot!**\n\nI am your professional operational assistant connected directly to your live company database. You can ask me any industry, conceptual, or data questions, or execute natural language workflow actions:\n\n• 📄 **Client Quotations & Commercials:** Selling rates, GST exclusive/inclusive, payment terms, WhatsApp dispatch\n• 📈 **Leads & Sales Pipeline:** Stage tracking, inquiries, site visits, lead conversion to projects\n• 📐 **Site Engineering & BOQ:** Difference between BOQ & Quotations, Task linkage, Daily Progress Reports (DPR)\n• 👷 **Workforce & Labour Muster:** Worker attendance, overtime, mason/carpenter wages, registration forms\n• 👥 **Office HR & Payroll:** Salary structures, Basic 50%, HRA 20%, PF 12%, ESI 0.75%, LOP deductions (26 days)\n• 💰 **Billing & Treasury:** RA bills, 5% retention money, TDS 194C, bank balance, today's receipts and payments\n• 💬 **WhatsApp Cloud API & Multi-Tenancy:** Automated dispatches, 14-day trials, Super Admin controls`,
+  text: `👋 **Welcome to NearLook Construction CRM AI Copilot!**\n\nI am your professional operational assistant connected directly to your live company database. You can ask me any industry, conceptual, or data questions, or execute natural language workflow actions:\n\n• 📄 **Client Quotations & Commercials:** Selling rates, GST exclusive/inclusive, payment terms, WhatsApp dispatch\n• 📈 **Leads & Sales Pipeline:** Stage tracking, inquiries, site visits, lead conversion to projects\n• 📐 **Site Engineering & BOQ:** Difference between BOQ & Quotations, Task linkage, Daily Progress Reports (DPR)\n• 👷 **Workforce & Labour Muster:** Worker attendance, overtime, mason/carpenter wages, registration forms\n• 👥 **Office HR & Payroll:** Salary structures, Basic 50%, HRA 20%, PF 12%, ESI 0.75%, LOP deductions (26 days)\n• 💰 **Billing & Treasury:** RA bills, 5% retention money, TDS 194C, bank balance, today's receipts and payments\n• 💬 **WhatsApp Cloud API & Multi-Tenancy:** Automated dispatches, 14-day trials, Super Admin controls`,
   timestamp: new Date().toISOString(),
   suggestedPrompts: [
     'What is the difference between BOQ and quotation?',
@@ -1446,7 +1446,7 @@ export const AIChatbotModal: React.FC<AIChatbotModalProps> = ({ isOpen, onClose 
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.setAttribute('download', `ApexBuild_GoogleSheets_Export_${new Date().toISOString().split('T')[0]}.csv`);
+    link.setAttribute('download', `NearLook_Construction_CRM_GoogleSheets_Export_${new Date().toISOString().split('T')[0]}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -1486,7 +1486,7 @@ export const AIChatbotModal: React.FC<AIChatbotModalProps> = ({ isOpen, onClose 
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 sm:gap-2">
               <h3 className="text-xs sm:text-sm font-bold text-white tracking-wide truncate">
-                ApexBuild AI Engine
+                NearLook Construction CRM AI
               </h3>
               <span className="hidden sm:inline-flex text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 whitespace-nowrap shrink-0 items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>

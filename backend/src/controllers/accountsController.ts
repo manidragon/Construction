@@ -698,7 +698,7 @@ export const exportTallyXML = async (req: Request, res: Response) => {
       <REQUESTDESC>
         <REPORTNAME>All Vouchers</REPORTNAME>
         <STATICVARIABLES>
-          <SVCURRENTCOMPANY>ApexBuild Construction ERP</SVCURRENTCOMPANY>
+          <SVCURRENTCOMPANY>NearLook Construction CRM</SVCURRENTCOMPANY>
         </STATICVARIABLES>
       </REQUESTDESC>
       <REQUESTDATA>
@@ -710,7 +710,7 @@ ${vouchersXml}
 
     const dateStr = new Date().toISOString().slice(0, 10);
     res.setHeader('Content-Type', 'application/xml');
-    res.setHeader('Content-Disposition', `attachment; filename="ApexBuild_Tally_Import_${dateStr}.xml"`);
+    res.setHeader('Content-Disposition', `attachment; filename="NearLook_Construction_CRM_Tally_Import_${dateStr}.xml"`);
     return res.status(200).send(fullXml);
   } catch (error: any) {
     return res.status(500).json({ success: false, message: error.message });
@@ -776,7 +776,7 @@ export const exportDaybookCSV = async (req: Request, res: Response) => {
 
     const dateStr = new Date().toISOString().slice(0, 10);
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-    res.setHeader('Content-Disposition', `attachment; filename="ApexBuild_DayBook_${dateStr}.csv"`);
+    res.setHeader('Content-Disposition', `attachment; filename="NearLook_Construction_CRM_DayBook_${dateStr}.csv"`);
     return res.status(200).send(rows.join('\r\n'));
   } catch (error: any) {
     return res.status(500).json({ success: false, message: error.message });

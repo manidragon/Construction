@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import {
-  ShieldCheck,
   Lock,
   Mail,
   ArrowRight,
@@ -69,8 +68,12 @@ export const SuperAdminLogin: React.FC = () => {
 
       <div className="sm:mx-auto sm:w-full sm:max-w-md relative z-10">
         <div className="flex justify-center">
-          <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-amber-500 flex items-center justify-center text-white shadow-xl shadow-indigo-950/50 border border-indigo-400/30">
-            <ShieldCheck className="w-9 h-9" />
+          <div className="bg-white rounded-2xl px-4 py-2 flex items-center justify-center shadow-xl shadow-indigo-950/50 border border-indigo-400/30">
+            <img
+              src="/nearlook-logo.png"
+              alt="Nearlook Mart Pvt Ltd"
+              className="h-11 w-auto object-contain"
+            />
           </div>
         </div>
 
@@ -83,7 +86,7 @@ export const SuperAdminLogin: React.FC = () => {
             SaaS Platform Operator Login
           </h2>
           <p className="mt-1 text-xs sm:text-sm text-slate-400 max-w-sm mx-auto">
-            Restricted portal for Nearlook & ApexBuild platform team to track client trial lifecycles and retrieve onboarding credentials.
+            Restricted portal for NearLook Construction CRM platform team to track client trial lifecycles and retrieve onboarding credentials.
           </p>
         </div>
       </div>

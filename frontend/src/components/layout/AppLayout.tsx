@@ -133,12 +133,12 @@ export const AppLayout: React.FC = () => {
         <button
           onClick={() => setAiModalOpen(true)}
           className="fixed bottom-4 right-3 sm:bottom-6 sm:right-6 z-40 bg-gradient-to-r from-amber-500 via-amber-400 to-amber-300 hover:from-amber-400 hover:to-amber-200 text-slate-950 font-extrabold px-3 py-2 sm:px-4 sm:py-3 rounded-2xl shadow-xl shadow-amber-500/25 flex items-center space-x-2 transition-all transform hover:scale-105 active:scale-95 border border-amber-200 group cursor-pointer"
-          title="Open ApexBuild AI Chatbot & Automation Assistant"
+          title="Open NearLook Construction CRM AI Chatbot & Automation Assistant"
         >
           <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-lg bg-slate-950 text-amber-400 flex items-center justify-center font-black group-hover:rotate-12 transition-transform shrink-0">
             <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
           </div>
-          <span className="text-xs tracking-wide">ApexBuild AI Bot</span>
+          <span className="text-xs tracking-wide">NearLook Construction CRM Bot</span>
           <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-emerald-500 animate-pulse border-2 border-white shrink-0" />
         </button>
       )}

@@ -85,7 +85,7 @@ export const InvoiceShareModal: React.FC<InvoiceShareModalProps> = ({
     const tdsStr = formatCurrency(invoice.tdsAmount);
     const gstStr = formatCurrency(invoice.gstAmount);
 
-    const companyName = user?.company?.name || user?.company?.companyName || 'ApexBuild Construction Pvt. Ltd.';
+    const companyName = user?.company?.name || user?.company?.companyName || 'NearLook Construction CRM';
 
     return (
       `📄 *${isAdvance ? 'MOBILIZATION ADVANCE INVOICE' : 'RUNNING ACCOUNT (RA) BILL'}*\n` +
@@ -195,9 +195,9 @@ export const InvoiceShareModal: React.FC<InvoiceShareModalProps> = ({
           <div style="display: flex; align-items: center; gap: 14px;">
             ${user?.company?.logo ? `<img src="${user.company.logo}" style="max-height: 52px; max-width: 130px; object-fit: contain; border-radius: 6px;" />` : ''}
             <div>
-              <h1 class="company-title">${user?.company?.name || user?.company?.companyName || 'ApexBuild Construction Pvt. Ltd.'}</h1>
+              <h1 class="company-title">${user?.company?.name || user?.company?.companyName || 'NearLook Construction CRM'}</h1>
               <p class="company-sub">${user?.company?.gstin ? `GSTIN: ${user.company.gstin} • ` : ''}${user?.company?.address || 'Bangalore, Karnataka, India'}</p>
-              <p class="company-sub">Phone: ${user?.company?.phone || '+91 80 2841 2345'} • Email: ${user?.company?.email || user?.email || 'billing@apexbuild.in'}</p>
+              <p class="company-sub">Phone: ${user?.company?.phone || '+91 80 2841 2345'} • Email: ${user?.company?.email || user?.email || 'billing@nearlook.com'}</p>
             </div>
           </div>
           <div class="badge-box">
@@ -289,18 +289,18 @@ export const InvoiceShareModal: React.FC<InvoiceShareModalProps> = ({
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
             <div>Bank: <strong>HDFC Bank Ltd.</strong></div>
             <div>Account No: <strong style="font-family:monospace;">50200084729103</strong></div>
-            <div>Account Name: <strong>ApexBuild Construction Pvt. Ltd.</strong></div>
+            <div>Account Name: <strong>NearLook Construction CRM</strong></div>
             <div>IFSC Code: <strong style="font-family:monospace;">HDFC0001234</strong></div>
           </div>
         </div>
 
         <div class="signatures">
           <div class="sig-box">Prepared & Certified By (Project Billing)</div>
-          <div class="sig-box">Authorized Signatory (ApexBuild Construction)</div>
+          <div class="sig-box">Authorized Signatory (NearLook Construction CRM)</div>
         </div>
 
         <div class="footer">
-          <span>ApexBuild ERP Financial Engine • Bill Ref: ${invoice.invoiceNumber}</span>
+          <span>NearLook Construction CRM Financial Engine • Bill Ref: ${invoice.invoiceNumber}</span>
           <span>System Generated Electronic Running Account Bill</span>
         </div>
 

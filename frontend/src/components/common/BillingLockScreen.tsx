@@ -97,7 +97,7 @@ export const BillingLockScreen: React.FC<BillingLockScreenProps> = ({
             <p>
               {isSuspended
                 ? (suspendedReason || 'This company workspace has been paused by the platform administrator due to pending verification or billing settlement.')
-                : 'Your evaluation period for the ApexBuild Construction & Interior ERP platform has concluded. All project data, BOQs, quotations, and accounting ledgers are securely preserved.'}
+                : 'Your evaluation period for the NearLook Construction CRM platform has concluded. All project data, BOQs, quotations, and accounting ledgers are securely preserved.'}
             </p>
           </div>
 

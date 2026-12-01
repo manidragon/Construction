@@ -152,7 +152,7 @@ export const DailyReportShareModal: React.FC<DailyReportShareModalProps> = ({
       `📋 *EXECUTION & TASKS (${owner.tasks?.completedCount || 0} Done / ${owner.tasks?.pendingCount || 0} Pending)*\n` +
       (pendingTasksList ? `*Key In-Progress Tasks:*\n${pendingTasksList}\n\n` : `All tasks completed!\n\n`) +
       (topVendorsList ? `🚚 *PENDING VENDOR PAYMENTS:*\n${topVendorsList}\n\n` : '') +
-      `_Generated via ApexBuild Construction ERP System_`
+      `_Generated via NearLook Construction CRM_`
     );
   };
 
@@ -175,7 +175,7 @@ export const DailyReportShareModal: React.FC<DailyReportShareModalProps> = ({
 
     return (
       `${clientGreeting}\n\n` +
-      `Greetings from *ApexBuild Construction*! Here is the latest progress and billing update for your project:\n\n` +
+      `Greetings from *NearLook Construction CRM*! Here is the latest progress and billing update for your project:\n\n` +
       `🏗️ *Project:* ${project.name}\n` +
       `📅 *Date:* ${todayStr}\n\n` +
       `📈 *WORKING PROGRESS: ${client.workingProgress}% COMPLETED*\n` +
@@ -189,7 +189,7 @@ export const DailyReportShareModal: React.FC<DailyReportShareModalProps> = ({
       `Please let us know if you need any additional reports or photographs from the site.\n\n` +
       `Warm regards,\n` +
       `*Project Management Team*\n` +
-      `ApexBuild Construction Ltd.`
+      `NearLook Construction CRM`
     );
   };
 
@@ -269,7 +269,7 @@ export const DailyReportShareModal: React.FC<DailyReportShareModalProps> = ({
           <div class="logo-area" style="display: flex; align-items: center; gap: 14px;">
             ${user?.company?.logo ? `<img src="${user.company.logo}" style="max-height: 48px; max-width: 120px; object-fit: contain; border-radius: 6px;" />` : ''}
             <div>
-              <h1>${user?.company?.name || user?.company?.companyName || 'ApexBuild ERP'}</h1>
+              <h1>${user?.company?.name || user?.company?.companyName || 'NearLook Construction CRM'}</h1>
               <p>${user?.company?.gstin ? `GSTIN: ${user.company.gstin} • ` : ''}${user?.company?.address || 'CONSTRUCTION MANAGEMENT & FINANCIAL CONTROLS'}</p>
             </div>
           </div>
@@ -468,7 +468,7 @@ export const DailyReportShareModal: React.FC<DailyReportShareModalProps> = ({
         </div>
 
         <div class="footer">
-          <span>ApexBuild ERP Daily Report Engine • Document Reference: ${project.code}-${Date.now().toString().slice(-6)}</span>
+          <span>NearLook Construction CRM Daily Report Engine • Document Reference: ${project.code}-${Date.now().toString().slice(-6)}</span>
           <span>Confidential • For intended recipient only</span>
         </div>
 
