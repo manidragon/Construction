@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import {
   OfficeStaff,
@@ -13,6 +13,7 @@ import {
 import { formatCurrency, formatDate } from '../utils/formatters';
 import api from '../services/api';
 import SearchableSelect from '../components/common/SearchableSelect';
+import DynamicSelect, { DropdownItem } from '../components/common/DynamicSelect';
 import { StaffSalaryShareModal } from '../components/StaffSalaryShareModal';
 import {
   Building,
@@ -54,6 +55,15 @@ import {
   ExternalLink,
 } from 'lucide-react';
 
+const STAFF_ROLE_CATEGORY_FALLBACKS: DropdownItem[] = [
+  { label: 'Executive (Owner, Managing Director, Partner)', value: 'EXECUTIVE' },
+  { label: 'Management (Project Manager, Technical Lead)', value: 'MANAGEMENT' },
+  { label: 'Technical (Site Engineer, Architect, QA/QC)', value: 'TECHNICAL' },
+  { label: 'Accounts & Admin (Accountant, HR Manager)', value: 'ACCOUNTS_ADMIN' },
+  { label: 'Support Staff (Office Boy, Cleaner, Driver, Security)', value: 'SUPPORT_STAFF' },
+  { label: 'Site Operations (Storekeeper, Supervisor)', value: 'SITE_OPS' },
+];
+
 const defaultStaffForm = {
   name: '',
   roleCategory: 'SUPPORT_STAFF' as StaffRoleCategory,
@@ -72,11 +82,11 @@ const defaultStaffForm = {
   hra: '',
   allowances: '',
   pfNumber: '',
-  pfEmployeePercent: '12',
-  pfEmployerPercent: '12',
+  pfEmployeePercent: '0',
+  pfEmployerPercent: '0',
   esiNumber: '',
   esiPercent: '0.75',
-  professionalTax: '200',
+  professionalTax: '0',
   tdsDeduction: '0',
   standardWorkingDays: '26',
   paidLeavesAllowed: '1',
@@ -106,6 +116,8 @@ export const OfficeManagement: React.FC = () => {
   });
   const [payrollSummary, setPayrollSummary] = useState<any | null>(null);
   const [loadingPayroll, setLoadingPayroll] = useState(false);
+  const [modalPayrollSummary, setModalPayrollSummary] = useState<any | null>(null);
+  const lastSyncedSalaryKeyRef = useRef<string>('');
 
   // Interactive Monthly Attendance Matrix state
   const [matrixMonthYear, setMatrixMonthYear] = useState<string>(() => {
@@ -271,6 +283,73 @@ export const OfficeManagement: React.FC = () => {
     }
   };
 
+  const buildSalarySyncFields = (staffObj: OfficeStaff | undefined, rec: any, monthLabel: string) => {
+    if (!rec) {
+      return {
+        basicSalary: staffObj ? String(staffObj.fixedSalary ?? 0) : '',
+        bonus: '0',
+        deductions: '0',
+        notes: staffObj ? `Salary for ${staffObj.name}` : '',
+      };
+    }
+    const leaveDed = rec.leaveDeduction || 0;
+    const statDed = rec.totalStatutoryDeductions || 0;
+    const totalDed = leaveDed + statDed;
+    const baseSalary = rec.fixedSalary ?? staffObj?.fixedSalary ?? 0;
+    const lopNote = leaveDed > 0 ? ` | LOP Ded: ₹${leaveDed} (${rec.excessAbsentDays}d)` : '';
+    const statNote = statDed > 0 ? ` | Statutory Ded: ₹${statDed}` : '';
+    return {
+      basicSalary: String(baseSalary),
+      bonus: String(rec.calculatedOtPay || 0),
+      deductions: String(totalDed),
+      notes: `Salary computed for ${rec.effectiveDays} effective days${rec.absentDays > 0 ? `, ${rec.absentDays} absent` : ''}${lopNote}${statNote}${rec.totalOtHours > 0 ? ` & ${rec.totalOtHours} OT hrs` : ''} for ${monthLabel}`,
+    };
+  };
+
+  useEffect(() => {
+    if (!showSalaryModal) {
+      lastSyncedSalaryKeyRef.current = '';
+      setModalPayrollSummary(null);
+      return;
+    }
+    const targetMonth = salaryForm.monthYear?.trim();
+    if (!targetMonth) return;
+
+    let cancelled = false;
+    const timer = setTimeout(async () => {
+      try {
+        const res = await api.getStaffPayrollSummary(targetMonth);
+        if (!cancelled && res.success) {
+          setModalPayrollSummary(res);
+        }
+      } catch (e) {
+        console.error('Failed to load modal payroll summary:', e);
+      }
+    }, 200);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [showSalaryModal, salaryForm.monthYear]);
+
+  useEffect(() => {
+    if (!showSalaryModal || !salaryForm.staffId || !modalPayrollSummary?.records) return;
+    const syncKey = `${salaryForm.staffId}::${modalPayrollSummary.monthYear}`;
+    if (lastSyncedSalaryKeyRef.current === syncKey) return;
+
+    const rec = modalPayrollSummary.records.find((r: any) => r.staff?.id === salaryForm.staffId);
+    const st = staffList.find((s) => s.id === salaryForm.staffId);
+    if (rec) {
+      const synced = buildSalarySyncFields(st, rec, salaryForm.monthYear);
+      setSalaryForm((prev) => ({
+        ...prev,
+        ...synced,
+      }));
+    }
+    lastSyncedSalaryKeyRef.current = syncKey;
+  }, [showSalaryModal, salaryForm.staffId, salaryForm.monthYear, modalPayrollSummary, staffList]);
+
   useEffect(() => {
     fetchAllData();
   }, []);
@@ -304,10 +383,10 @@ export const OfficeManagement: React.FC = () => {
       basicSalary: String(basic),
       hra: String(hra),
       allowances: String(allowances),
-      pfEmployeePercent: '12',
-      pfEmployerPercent: '12',
+      pfEmployeePercent: form.pfEmployeePercent || '0',
+      pfEmployerPercent: form.pfEmployerPercent || '0',
       esiPercent: gross <= 21000 ? '0.75' : '0',
-      professionalTax: '200',
+      professionalTax: form.professionalTax || '0',
       standardWorkingDays: '26',
       paidLeavesAllowed: '1',
     };
@@ -362,13 +441,13 @@ export const OfficeManagement: React.FC = () => {
         ...staffForm,
         phone: staffForm.phone.replace(/\s+/g, ''),
         fixedSalary: fixed,
-        basicSalary: staffForm.basicSalary ? Number(staffForm.basicSalary) : Math.round(fixed * 0.5),
-        hra: staffForm.hra ? Number(staffForm.hra) : Math.round(fixed * 0.2),
-        allowances: staffForm.allowances ? Number(staffForm.allowances) : Math.max(0, fixed - Math.round(fixed * 0.7)),
-        pfEmployeePercent: Number(staffForm.pfEmployeePercent) || 12,
-        pfEmployerPercent: Number(staffForm.pfEmployerPercent) || 12,
+        basicSalary: staffForm.basicSalary !== '' ? Number(staffForm.basicSalary) : 0,
+        hra: staffForm.hra !== '' ? Number(staffForm.hra) : 0,
+        allowances: staffForm.allowances !== '' ? Number(staffForm.allowances) : 0,
+        pfEmployeePercent: staffForm.pfEmployeePercent !== '' ? Number(staffForm.pfEmployeePercent) : 0,
+        pfEmployerPercent: staffForm.pfEmployerPercent !== '' ? Number(staffForm.pfEmployerPercent) : 0,
         esiPercent: Number(staffForm.esiPercent) || 0.75,
-        professionalTax: Number(staffForm.professionalTax) || 200,
+        professionalTax: staffForm.professionalTax !== '' ? Number(staffForm.professionalTax) : 0,
         tdsDeduction: Number(staffForm.tdsDeduction) || 0,
         standardWorkingDays: Number(staffForm.standardWorkingDays) || 26,
         paidLeavesAllowed: Number(staffForm.paidLeavesAllowed) ?? 1,
@@ -406,15 +485,15 @@ export const OfficeManagement: React.FC = () => {
       documentName: staff.documentName || '',
       joiningDate: staff.joiningDate ? staff.joiningDate.split('T')[0] : new Date().toISOString().split('T')[0],
       fixedSalary: String(staff.fixedSalary ?? ''),
-      basicSalary: String(staff.basicSalary ?? Math.round((staff.fixedSalary || 0) * 0.5)),
-      hra: String(staff.hra ?? Math.round((staff.fixedSalary || 0) * 0.2)),
-      allowances: String(staff.allowances ?? Math.max(0, (staff.fixedSalary || 0) - Math.round((staff.fixedSalary || 0) * 0.7))),
+      basicSalary: String(staff.basicSalary ?? 0),
+      hra: String(staff.hra ?? 0),
+      allowances: String(staff.allowances ?? 0),
       pfNumber: staff.pfNumber || '',
-      pfEmployeePercent: String(staff.pfEmployeePercent ?? 12),
-      pfEmployerPercent: String(staff.pfEmployerPercent ?? 12),
+      pfEmployeePercent: String(staff.pfEmployeePercent ?? 0),
+      pfEmployerPercent: String(staff.pfEmployerPercent ?? 0),
       esiNumber: staff.esiNumber || '',
       esiPercent: String(staff.esiPercent ?? 0.75),
-      professionalTax: String(staff.professionalTax ?? 200),
+      professionalTax: String(staff.professionalTax ?? 0),
       tdsDeduction: String(staff.tdsDeduction ?? 0),
       standardWorkingDays: String(staff.standardWorkingDays ?? 26),
       paidLeavesAllowed: String(staff.paidLeavesAllowed ?? 1),
@@ -444,13 +523,13 @@ export const OfficeManagement: React.FC = () => {
         ...editStaffForm,
         phone: editStaffForm.phone.replace(/\s+/g, ''),
         fixedSalary: fixed,
-        basicSalary: editStaffForm.basicSalary ? Number(editStaffForm.basicSalary) : Math.round(fixed * 0.5),
-        hra: editStaffForm.hra ? Number(editStaffForm.hra) : Math.round(fixed * 0.2),
-        allowances: editStaffForm.allowances ? Number(editStaffForm.allowances) : Math.max(0, fixed - Math.round(fixed * 0.7)),
-        pfEmployeePercent: Number(editStaffForm.pfEmployeePercent) || 12,
-        pfEmployerPercent: Number(editStaffForm.pfEmployerPercent) || 12,
+        basicSalary: editStaffForm.basicSalary !== '' ? Number(editStaffForm.basicSalary) : 0,
+        hra: editStaffForm.hra !== '' ? Number(editStaffForm.hra) : 0,
+        allowances: editStaffForm.allowances !== '' ? Number(editStaffForm.allowances) : 0,
+        pfEmployeePercent: editStaffForm.pfEmployeePercent !== '' ? Number(editStaffForm.pfEmployeePercent) : 0,
+        pfEmployerPercent: editStaffForm.pfEmployerPercent !== '' ? Number(editStaffForm.pfEmployerPercent) : 0,
         esiPercent: Number(editStaffForm.esiPercent) || 0.75,
-        professionalTax: Number(editStaffForm.professionalTax) || 200,
+        professionalTax: editStaffForm.professionalTax !== '' ? Number(editStaffForm.professionalTax) : 0,
         tdsDeduction: Number(editStaffForm.tdsDeduction) || 0,
         standardWorkingDays: Number(editStaffForm.standardWorkingDays) || 26,
         paidLeavesAllowed: Number(editStaffForm.paidLeavesAllowed) ?? 1,
@@ -558,6 +637,8 @@ export const OfficeManagement: React.FC = () => {
           receiptUrl: '',
         });
         fetchAllData();
+        fetchPayrollSummary(payrollMonthYear);
+        fetchAttendanceMatrix(matrixMonthYear);
       }
     } catch (err: any) {
       alert(err.message || 'Failed to record expense');
@@ -570,7 +651,7 @@ export const OfficeManagement: React.FC = () => {
   const handleDisburseSalary = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!salaryForm.staffId || !salaryForm.monthYear || !salaryForm.basicSalary) {
-      alert('Please select staff member and enter basic salary.');
+      alert('Please select staff member and enter fixed salary.');
       return;
     }
 
@@ -601,6 +682,8 @@ export const OfficeManagement: React.FC = () => {
             (Number(salaryForm.deductions) || 0),
         });
         fetchAllData();
+        fetchPayrollSummary(payrollMonthYear);
+        fetchAttendanceMatrix(matrixMonthYear);
       }
     } catch (err: any) {
       alert(err.message || 'Failed to disburse salary');
@@ -688,7 +771,7 @@ _Generated automatically via ApexBuild ERP_`;
 
   // Filtered staff list
   const filteredStaff = staffList.filter((s) => {
-    const matchCat = staffCategoryFilter === 'ALL' || s.roleCategory === staffCategoryFilter;
+    const matchCat = !staffCategoryFilter || staffCategoryFilter === 'ALL' || s.roleCategory === staffCategoryFilter;
     const q = staffSearch.toLowerCase();
     const matchSearch =
       !q ||
@@ -1040,19 +1123,17 @@ _Generated automatically via ApexBuild ERP_`;
 
             <div className="flex items-center space-x-2">
               <span className="text-xs text-slate-400 font-medium">Category:</span>
-              <select
-                value={staffCategoryFilter}
-                onChange={(e) => setStaffCategoryFilter(e.target.value)}
-                className="text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-medium text-slate-700 focus:outline-none"
-              >
-                <option value="ALL">All Roles (Owner to Cleaner)</option>
-                <option value="EXECUTIVE">Executive (Owner / Director / MD)</option>
-                <option value="MANAGEMENT">Management (PM / Tech Lead)</option>
-                <option value="TECHNICAL">Technical (Architect / Structural / Engineer)</option>
-                <option value="ACCOUNTS_ADMIN">Accounts & Admin (Accountant / HR)</option>
-                <option value="SUPPORT_STAFF">Support Staff (Office Boy / Cleaner / Driver / Security)</option>
-                <option value="SITE_OPS">Site Operations (Supervisor / Storekeeper)</option>
-              </select>
+              <div className="min-w-[230px]">
+                <DynamicSelect
+                  category="StaffRoleCategory"
+                  value={staffCategoryFilter === 'ALL' ? '' : staffCategoryFilter}
+                  onChange={(val) => setStaffCategoryFilter(val || 'ALL')}
+                  placeholder="All Roles (Owner to Cleaner)"
+                  showAddOption={false}
+                  fallbackOptions={STAFF_ROLE_CATEGORY_FALLBACKS}
+                  className="!bg-slate-50 !border-slate-200 !text-slate-700 !py-2 !rounded-xl !text-xs font-medium"
+                />
+              </div>
             </div>
           </div>
 
@@ -1114,25 +1195,33 @@ _Generated automatically via ApexBuild ERP_`;
                       </strong>
                     </div>
 
-                    <div className="grid grid-cols-3 gap-1 pt-1 border-t border-slate-200/60 text-[10px] text-slate-600 font-mono">
-                      <div>
-                        <span className="text-slate-400 block text-[9px] uppercase font-sans">Basic</span>
-                        <span className="font-bold text-slate-800">{formatCurrency(staff.basicSalary || Math.round(staff.fixedSalary * 0.5))}</span>
+                    {((staff.basicSalary || 0) > 0 || (staff.hra || 0) > 0 || (staff.allowances || 0) > 0) && (
+                      <div className="grid grid-cols-3 gap-1 pt-1 border-t border-slate-200/60 text-[10px] text-slate-600 font-mono">
+                        {(staff.basicSalary || 0) > 0 && (
+                          <div>
+                            <span className="text-slate-400 block text-[9px] uppercase font-sans">Basic</span>
+                            <span className="font-bold text-slate-800">{formatCurrency(staff.basicSalary!)}</span>
+                          </div>
+                        )}
+                        {(staff.hra || 0) > 0 && (
+                          <div>
+                            <span className="text-slate-400 block text-[9px] uppercase font-sans">HRA</span>
+                            <span className="font-bold text-slate-800">{formatCurrency(staff.hra!)}</span>
+                          </div>
+                        )}
+                        {(staff.allowances || 0) > 0 && (
+                          <div>
+                            <span className="text-slate-400 block text-[9px] uppercase font-sans">Allowances</span>
+                            <span className="font-bold text-slate-800">{formatCurrency(staff.allowances!)}</span>
+                          </div>
+                        )}
                       </div>
-                      <div>
-                        <span className="text-slate-400 block text-[9px] uppercase font-sans">HRA</span>
-                        <span className="font-bold text-slate-800">{formatCurrency(staff.hra || Math.round(staff.fixedSalary * 0.2))}</span>
-                      </div>
-                      <div>
-                        <span className="text-slate-400 block text-[9px] uppercase font-sans">Allowances</span>
-                        <span className="font-bold text-slate-800">{formatCurrency(staff.allowances || Math.max(0, staff.fixedSalary - Math.round(staff.fixedSalary * 0.7)))}</span>
-                      </div>
-                    </div>
+                    )}
 
                     <div className="flex flex-wrap items-center gap-1.5 pt-1 text-[10px]">
                       {staff.pfNumber ? (
                         <span className="px-1.5 py-0.5 rounded bg-blue-50 text-blue-800 border border-blue-200 font-mono font-bold" title="PF Account Number">
-                          PF: {staff.pfNumber} ({staff.pfEmployeePercent ?? 12}%)
+                          PF: {staff.pfNumber} ({staff.pfEmployeePercent ?? 0}%)
                         </span>
                       ) : (
                         <span className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-400 text-[9px]">PF: N/A</span>
@@ -1212,17 +1301,18 @@ _Generated automatically via ApexBuild ERP_`;
                   {hasRole('OWNER', 'ACCOUNTS_MANAGER') && (
                     <button
                       onClick={() => {
+                        const defaultMonthLabel = new Date().toLocaleString('default', { month: 'long', year: 'numeric' });
+                        const existingRec = payrollSummary?.records?.find((r: any) => r.staff?.id === staff.id);
+                        const synced = buildSalarySyncFields(staff, existingRec, defaultMonthLabel);
+                        lastSyncedSalaryKeyRef.current = '';
                         setSelectedStaffForSalary(staff);
                         setSalaryForm({
                           staffId: staff.id,
-                          monthYear: new Date().toLocaleString('default', { month: 'long', year: 'numeric' }),
+                          monthYear: defaultMonthLabel,
                           disbursementDate: new Date().toISOString().split('T')[0],
-                          basicSalary: String(staff.fixedSalary),
-                          bonus: '0',
-                          deductions: '0',
+                          ...synced,
                           paymentMethod: staff.paymentMode,
                           referenceNo: '',
-                          notes: `Salary for ${staff.name}`,
                         });
                         setShowSalaryModal(true);
                       }}
@@ -1678,6 +1768,11 @@ _Generated automatically via ApexBuild ERP_`;
                         </td>
                         <td className="p-3 text-right font-mono text-slate-900 font-semibold">
                           {formatCurrency(rec.calculatedBasic)}
+                          {(rec.leaveDeduction || 0) > 0 && (
+                            <span className="text-[10px] text-rose-600 block font-normal">
+                              (-{formatCurrency(rec.leaveDeduction)} LOP)
+                            </span>
+                          )}
                         </td>
                         <td className="p-3 text-right font-mono text-emerald-700">
                           +{formatCurrency(rec.calculatedOtPay)}
@@ -1696,17 +1791,16 @@ _Generated automatically via ApexBuild ERP_`;
                           ) : (
                             <button
                               onClick={() => {
+                                const synced = buildSalarySyncFields(rec.staff, rec, payrollMonthYear);
+                                lastSyncedSalaryKeyRef.current = `${rec.staff.id}::${payrollSummary?.monthYear || payrollMonthYear}`;
                                 setSelectedStaffForSalary(rec.staff);
                                 setSalaryForm({
                                   staffId: rec.staff.id,
                                   monthYear: payrollMonthYear,
                                   disbursementDate: new Date().toISOString().split('T')[0],
-                                  basicSalary: String(rec.calculatedBasic),
-                                  bonus: String(rec.calculatedOtPay),
-                                  deductions: '0',
+                                  ...synced,
                                   paymentMethod: rec.staff.paymentMode || 'BANK_TRANSFER',
                                   referenceNo: '',
-                                  notes: `Salary computed for ${rec.effectiveDays} effective days & ${rec.totalOtHours} OT hours for ${payrollMonthYear}`,
                                 });
                                 setShowSalaryModal(true);
                               }}
@@ -1974,18 +2068,15 @@ _Generated automatically via ApexBuild ERP_`;
 
                 <div>
                   <label className="text-xs font-bold text-slate-700 block mb-1">Role Hierarchy Category *</label>
-                  <select
+                  <DynamicSelect
+                    category="StaffRoleCategory"
                     value={staffForm.roleCategory}
-                    onChange={(e) => setStaffForm({ ...staffForm, roleCategory: e.target.value as StaffRoleCategory })}
-                    className="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-800 focus:outline-none"
-                  >
-                    <option value="EXECUTIVE">Executive (Owner, Managing Director, Partner)</option>
-                    <option value="MANAGEMENT">Management (Project Manager, Technical Lead)</option>
-                    <option value="TECHNICAL">Technical (Site Engineer, Architect, QA/QC)</option>
-                    <option value="ACCOUNTS_ADMIN">Accounts & Admin (Accountant, HR Manager)</option>
-                    <option value="SUPPORT_STAFF">Support Staff (Office Boy, Cleaner, Driver, Security)</option>
-                    <option value="SITE_OPS">Site Operations (Storekeeper, Supervisor)</option>
-                  </select>
+                    onChange={(val) => setStaffForm({ ...staffForm, roleCategory: val as StaffRoleCategory })}
+                    required
+                    showEditButton={false}
+                    fallbackOptions={STAFF_ROLE_CATEGORY_FALLBACKS}
+                    className="!bg-slate-50 !border-slate-200 !text-slate-800 !py-2 !rounded-xl !text-xs"
+                  />
                 </div>
               </div>
 
@@ -2364,18 +2455,15 @@ _Generated automatically via ApexBuild ERP_`;
 
                 <div>
                   <label className="text-xs font-bold text-slate-700 block mb-1">Role Hierarchy Category *</label>
-                  <select
+                  <DynamicSelect
+                    category="StaffRoleCategory"
                     value={editStaffForm.roleCategory}
-                    onChange={(e) => setEditStaffForm({ ...editStaffForm, roleCategory: e.target.value as StaffRoleCategory })}
-                    className="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-800 focus:outline-none"
-                  >
-                    <option value="EXECUTIVE">Executive (Owner, Managing Director, Partner)</option>
-                    <option value="MANAGEMENT">Management (Project Manager, Technical Lead)</option>
-                    <option value="TECHNICAL">Technical (Site Engineer, Architect, QA/QC)</option>
-                    <option value="ACCOUNTS_ADMIN">Accounts & Admin (Accountant, HR Manager)</option>
-                    <option value="SUPPORT_STAFF">Support Staff (Office Boy, Cleaner, Driver, Security)</option>
-                    <option value="SITE_OPS">Site Operations (Storekeeper, Supervisor)</option>
-                  </select>
+                    onChange={(val) => setEditStaffForm({ ...editStaffForm, roleCategory: val as StaffRoleCategory })}
+                    required
+                    showEditButton={false}
+                    fallbackOptions={STAFF_ROLE_CATEGORY_FALLBACKS}
+                    className="!bg-slate-50 !border-slate-200 !text-slate-800 !py-2 !rounded-xl !text-xs"
+                  />
                 </div>
               </div>
 
@@ -2776,12 +2864,14 @@ _Generated automatically via ApexBuild ERP_`;
                 <span className="text-slate-500">Fixed Monthly CTC:</span>
                 <strong className="font-mono font-bold text-slate-900">{formatCurrency(dossierStaff.fixedSalary)}</strong>
               </div>
-              <div className="flex items-center justify-between text-[11px] text-slate-500">
-                <span>Basic / HRA / Allowance:</span>
-                <span className="font-mono font-semibold text-slate-800">
-                  {formatCurrency(dossierStaff.basicSalary || dossierStaff.fixedSalary * 0.5)} / {formatCurrency(dossierStaff.hra || dossierStaff.fixedSalary * 0.2)} / {formatCurrency(dossierStaff.allowances || 0)}
-                </span>
-              </div>
+              {((dossierStaff.basicSalary || 0) > 0 || (dossierStaff.hra || 0) > 0 || (dossierStaff.allowances || 0) > 0) && (
+                <div className="flex items-center justify-between text-[11px] text-slate-500">
+                  <span>Basic / HRA / Allowance:</span>
+                  <span className="font-mono font-semibold text-slate-800">
+                    {formatCurrency(dossierStaff.basicSalary || 0)} / {formatCurrency(dossierStaff.hra || 0)} / {formatCurrency(dossierStaff.allowances || 0)}
+                  </span>
+                </div>
+              )}
               <div className="flex items-center justify-between text-[11px] text-slate-500">
                 <span>PF Account / UAN:</span>
                 <span className="font-mono font-bold text-blue-700">{dossierStaff.pfNumber || 'Not configured'}</span>
@@ -3135,12 +3225,16 @@ _Generated automatically via ApexBuild ERP_`;
                   value={salaryForm.staffId}
                   onChange={(val) => {
                     const st = staffList.find((s) => s.id === val);
-                    setSalaryForm({
-                      ...salaryForm,
+                    const sourceSummary = modalPayrollSummary || payrollSummary;
+                    const rec = sourceSummary?.records?.find((r: any) => r.staff?.id === val);
+                    const synced = buildSalarySyncFields(st, rec, salaryForm.monthYear);
+                    lastSyncedSalaryKeyRef.current = sourceSummary?.monthYear ? `${val}::${sourceSummary.monthYear}` : '';
+                    setSalaryForm((prev) => ({
+                      ...prev,
                       staffId: val,
-                      basicSalary: st ? String(st.fixedSalary) : salaryForm.basicSalary,
+                      ...synced,
                       paymentMethod: st?.paymentMode || 'BANK_TRANSFER',
-                    });
+                    }));
                   }}
                   options={staffList.map((s) => ({
                     value: s.id,
@@ -3179,10 +3273,12 @@ _Generated automatically via ApexBuild ERP_`;
 
               {/* Attendance Auto-Calculation Helper */}
               {(() => {
-                const activePayrollRec = payrollSummary?.records?.find(
+                const sourceSummary = modalPayrollSummary || payrollSummary;
+                const activePayrollRec = sourceSummary?.records?.find(
                   (r: any) => r.staff?.id === salaryForm.staffId
                 );
                 if (!activePayrollRec) return null;
+                const st = staffList.find((s) => s.id === salaryForm.staffId);
                 return (
                   <div className="p-3 bg-amber-50/70 rounded-xl border border-amber-200 text-xs text-amber-950 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
@@ -3191,17 +3287,24 @@ _Generated automatically via ApexBuild ERP_`;
                         <span>Attendance Sync ({activePayrollRec.daysInMonth}d Month):</span>
                       </span>
                       <span className="text-[11px] text-slate-600 block mt-0.5">
-                        {activePayrollRec.effectiveDays} effective days | {activePayrollRec.totalOtHours}h OT | Basic: ₹{activePayrollRec.calculatedBasic} | OT Pay: ₹{activePayrollRec.calculatedOtPay}
+                        Present: {activePayrollRec.presentDays}d | Absent: {activePayrollRec.absentDays}d
+                        {activePayrollRec.excessAbsentDays > 0 ? ` (${activePayrollRec.excessAbsentDays}d LOP)` : ''} | {activePayrollRec.totalOtHours}h OT
+                      </span>
+                      <span className="text-[11px] font-medium text-slate-700 block mt-0.5">
+                        Leave Ded: <span className={(activePayrollRec.leaveDeduction || 0) > 0 ? 'text-rose-700 font-bold' : ''}>{formatCurrency(activePayrollRec.leaveDeduction || 0)}</span>
+                        {(activePayrollRec.totalStatutoryDeductions || 0) > 0 && (
+                          <> | Statutory Ded: {formatCurrency(activePayrollRec.totalStatutoryDeductions)}</>
+                        )}
+                        {' '}| OT Pay: {formatCurrency(activePayrollRec.calculatedOtPay || 0)} | Net Payable: <strong>{formatCurrency(activePayrollRec.netPayable)}</strong>
                       </span>
                     </div>
                     <button
                       type="button"
                       onClick={() => {
+                        const synced = buildSalarySyncFields(st, activePayrollRec, salaryForm.monthYear);
                         setSalaryForm((prev) => ({
                           ...prev,
-                          basicSalary: String(activePayrollRec.calculatedBasic),
-                          bonus: String(activePayrollRec.calculatedOtPay),
-                          notes: `Salary computed for ${activePayrollRec.effectiveDays} effective days & ${activePayrollRec.totalOtHours} OT hrs for ${salaryForm.monthYear}`,
+                          ...synced,
                         }));
                       }}
                       className="px-2.5 py-1.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold rounded-lg text-[10px] transition shrink-0 shadow-sm"
@@ -3216,7 +3319,7 @@ _Generated automatically via ApexBuild ERP_`;
               <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
                 <div className="grid grid-cols-3 gap-2">
                   <div>
-                    <label className="text-[10px] text-slate-500 font-semibold block mb-0.5">Basic Salary (₹)</label>
+                    <label className="text-[10px] text-slate-500 font-semibold block mb-0.5">Fixed Salary (₹)</label>
                     <input
                       type="number"
                       required

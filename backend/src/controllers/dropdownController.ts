@@ -110,6 +110,14 @@ export const DEFAULT_DROPDOWN_OPTIONS: Record<string, Array<{ label: string; val
     { label: 'Approved Leave', value: 'LEAVE' },
     { label: 'Paid Holiday', value: 'HOLIDAY' },
   ],
+  StaffRoleCategory: [
+    { label: 'Executive (Owner, Managing Director, Partner)', value: 'EXECUTIVE' },
+    { label: 'Management (Project Manager, Technical Lead)', value: 'MANAGEMENT' },
+    { label: 'Technical (Site Engineer, Architect, QA/QC)', value: 'TECHNICAL' },
+    { label: 'Accounts & Admin (Accountant, HR Manager)', value: 'ACCOUNTS_ADMIN' },
+    { label: 'Support Staff (Office Boy, Cleaner, Driver, Security)', value: 'SUPPORT_STAFF' },
+    { label: 'Site Operations (Storekeeper, Supervisor)', value: 'SITE_OPS' },
+  ],
 };
 
 // Unify ProjectType and ServiceType to share the exact same dynamic dropdown catalog

@@ -32,6 +32,7 @@ interface DynamicSelectProps {
   required?: boolean;
   id?: string;
   showAddOption?: boolean;
+  showEditButton?: boolean;
   fallbackOptions?: DropdownItem[];
 }
 
@@ -46,6 +47,7 @@ export const DynamicSelect: React.FC<DynamicSelectProps> = ({
   required = false,
   id,
   showAddOption = true,
+  showEditButton = true,
   fallbackOptions = [],
 }) => {
   const [options, setOptions] = useState<DropdownItem[]>(fallbackOptions);
@@ -271,6 +273,8 @@ export const DynamicSelect: React.FC<DynamicSelectProps> = ({
       ? 'Project Types'
       : category === 'LeadSource'
       ? 'Lead Sources'
+      : category === 'StaffRoleCategory'
+      ? 'Role Categories'
       : category;
 
   return (
@@ -325,7 +329,7 @@ export const DynamicSelect: React.FC<DynamicSelectProps> = ({
         </div>
 
         {/* Quick Edit/Manage Button beside dropdown */}
-        {showAddOption && (
+        {showAddOption && showEditButton && (
           <button
             type="button"
             onClick={(e) => {

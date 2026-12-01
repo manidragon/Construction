@@ -126,9 +126,9 @@ export const createStaff = async (req: Request, res: Response) => {
     }
 
     const gross = Number(fixedSalary) || 0;
-    const basic = basicSalary !== undefined && basicSalary !== '' ? Number(basicSalary) : Math.round(gross * 0.5);
-    const hraVal = hra !== undefined && hra !== '' ? Number(hra) : Math.round(gross * 0.2);
-    const allowVal = allowances !== undefined && allowances !== '' ? Number(allowances) : Math.max(0, gross - basic - hraVal);
+    const basic = basicSalary !== undefined && basicSalary !== '' ? Number(basicSalary) : 0;
+    const hraVal = hra !== undefined && hra !== '' ? Number(hra) : 0;
+    const allowVal = allowances !== undefined && allowances !== '' ? Number(allowances) : 0;
 
     // Auto-generate staff code: STF-001, STF-002, scoped by tenant
     const allStaff = await prisma.officeStaff.findMany({
@@ -170,11 +170,11 @@ export const createStaff = async (req: Request, res: Response) => {
         hra: hraVal,
         allowances: allowVal,
         pfNumber: pfNumber ? String(pfNumber).trim() : null,
-        pfEmployeePercent: pfEmployeePercent !== undefined && pfEmployeePercent !== '' ? Number(pfEmployeePercent) : (pfNumber ? 12 : 0),
-        pfEmployerPercent: pfEmployerPercent !== undefined && pfEmployerPercent !== '' ? Number(pfEmployerPercent) : (pfNumber ? 12 : 0),
+        pfEmployeePercent: pfEmployeePercent !== undefined && pfEmployeePercent !== '' ? Number(pfEmployeePercent) : 0,
+        pfEmployerPercent: pfEmployerPercent !== undefined && pfEmployerPercent !== '' ? Number(pfEmployerPercent) : 0,
         esiNumber: esiNumber ? String(esiNumber).trim() : null,
         esiPercent: esiPercent !== undefined && esiPercent !== '' ? Number(esiPercent) : (esiNumber ? 0.75 : 0),
-        professionalTax: professionalTax !== undefined && professionalTax !== '' ? Number(professionalTax) : 200,
+        professionalTax: professionalTax !== undefined && professionalTax !== '' ? Number(professionalTax) : 0,
         tdsDeduction: tdsDeduction !== undefined && tdsDeduction !== '' ? Number(tdsDeduction) : 0,
         standardWorkingDays: standardWorkingDays ? Number(standardWorkingDays) : 26,
         paidLeavesAllowed: paidLeavesAllowed !== undefined && paidLeavesAllowed !== '' ? Number(paidLeavesAllowed) : 1,
@@ -1238,12 +1238,13 @@ export const getStaffPayrollSummary = async (req: Request, res: Response) => {
     let targetMonth: number; // 1-12
 
     if (monthYear && typeof monthYear === 'string') {
-      if (monthYear.includes('-')) {
-        const parts = monthYear.split('-');
-        targetYear = parseInt(parts[0], 10);
-        targetMonth = parseInt(parts[1], 10);
+      const trimmed = monthYear.trim();
+      const isoMatch = trimmed.match(/^(\d{4})-(\d{1,2})$/);
+      if (isoMatch) {
+        targetYear = parseInt(isoMatch[1], 10);
+        targetMonth = parseInt(isoMatch[2], 10);
       } else {
-        const d = new Date(monthYear + ' 1');
+        const d = new Date(`${trimmed} 1`);
         if (!isNaN(d.getTime())) {
           targetYear = d.getFullYear();
           targetMonth = d.getMonth() + 1;
@@ -1260,12 +1261,16 @@ export const getStaffPayrollSummary = async (req: Request, res: Response) => {
     }
 
     const monthStr = `${targetYear}-${String(targetMonth).padStart(2, '0')}`;
+    const longMonthName = new Date(targetYear, targetMonth - 1, 1).toLocaleString('en-US', {
+      month: 'long',
+      year: 'numeric',
+    });
     const daysInMonth = new Date(targetYear, targetMonth, 0).getDate();
 
     const startOfMonth = new Date(Date.UTC(targetYear, targetMonth - 1, 1, 0, 0, 0, 0));
     const endOfMonth = new Date(Date.UTC(targetYear, targetMonth, 1, 0, 0, 0, 0)); // next month 1st
 
-    const [allStaff, attendances, payments] = await Promise.all([
+    const [allStaff, attendances, allPayments] = await Promise.all([
       prisma.officeStaff.findMany({
         where: { isActive: true, ...getTenantFilter(req) },
         orderBy: { staffCode: 'asc' },
@@ -1281,11 +1286,15 @@ export const getStaffPayrollSummary = async (req: Request, res: Response) => {
       }),
       prisma.staffSalaryPayment.findMany({
         where: {
-          monthYear: { contains: monthStr },
           staff: { ...getTenantFilter(req) },
         },
       }),
     ]);
+
+    const payments = allPayments.filter((p) => {
+      const val = (p.monthYear || '').trim().toLowerCase();
+      return val.includes(monthStr.toLowerCase()) || val.includes(longMonthName.toLowerCase());
+    });
 
     const records = allStaff.map((s) => {
       const staffAtts = attendances.filter((a) => a.staffId === s.id);
@@ -1312,7 +1321,7 @@ export const getStaffPayrollSummary = async (req: Request, res: Response) => {
 
       const standardDays = s.standardWorkingDays || 26;
       const allowedPaidLeaves = s.paidLeavesAllowed !== undefined ? s.paidLeavesAllowed : 1;
-      const dailySalaryRate = (s.fixedSalary || 0) / standardDays;
+      const dailySalaryRate = standardDays > 0 ? Math.round((s.fixedSalary || 0) / standardDays) : 0;
 
       const hasAttendanceRecords = staffAtts.length > 0;
       const effectiveDays = hasAttendanceRecords
@@ -1323,15 +1332,16 @@ export const getStaffPayrollSummary = async (req: Request, res: Response) => {
       // Excess absent days exceeding allowed monthly paid leaves
       const excessAbsentDays = hasAttendanceRecords ? Math.max(0, absentDays - allowedPaidLeaves) + (halfDays * 0.5) : 0;
       const leaveDeduction = Math.round(excessAbsentDays * dailySalaryRate);
+      const calculatedBasic = Math.max(0, (s.fixedSalary || 0) - leaveDeduction);
 
-      // Salary structure breakdown
-      const basicPay = s.basicSalary > 0 ? s.basicSalary : Math.round(s.fixedSalary * 0.5);
-      const hraPay = s.hra > 0 ? s.hra : Math.round(s.fixedSalary * 0.2);
-      const allowancesPay = s.allowances > 0 ? s.allowances : Math.max(0, s.fixedSalary - basicPay - hraPay);
+      // Salary structure breakdown (show only configured components, no automatic 50/20/30 fabrication)
+      const basicPay = s.basicSalary || 0;
+      const hraPay = s.hra || 0;
+      const allowancesPay = s.allowances || 0;
 
-      // Statutory deductions: PF (12% of basic), ESI (0.75% of gross), Professional Tax, TDS
-      const employeePf = s.pfNumber ? Math.round(basicPay * ((s.pfEmployeePercent || 12) / 100)) : 0;
-      const employerPf = s.pfNumber ? Math.round(basicPay * ((s.pfEmployerPercent || 12) / 100)) : 0;
+      // Statutory deductions: PF (% of basic), ESI (0.75% of gross), Professional Tax, TDS
+      const employeePf = s.pfNumber ? Math.round(basicPay * ((s.pfEmployeePercent ?? 0) / 100)) : 0;
+      const employerPf = s.pfNumber ? Math.round(basicPay * ((s.pfEmployerPercent ?? 0) / 100)) : 0;
       const employeeEsi = s.esiNumber ? Math.round(s.fixedSalary * ((s.esiPercent || 0.75) / 100)) : 0;
       const professionalTax = s.professionalTax || 0;
       const tdsDeduction = s.tdsDeduction || 0;
@@ -1342,7 +1352,7 @@ export const getStaffPayrollSummary = async (req: Request, res: Response) => {
       const hourlyRate = (s.fixedSalary || 0) / (standardDays * 8);
       const calculatedOtPay = Math.round(totalOtHours * hourlyRate * 1.5);
 
-      const grossEarned = Math.max(0, s.fixedSalary - leaveDeduction) + calculatedOtPay;
+      const grossEarned = calculatedBasic + calculatedOtPay;
       const bonus = payment ? payment.bonus : 0;
       const customDeductions = payment ? payment.deductions : 0;
       const totalAllDeductions = leaveDeduction + totalStatutoryDeductions + customDeductions;
@@ -1351,6 +1361,7 @@ export const getStaffPayrollSummary = async (req: Request, res: Response) => {
       return {
         staff: s,
         fixedSalary: s.fixedSalary || 0,
+        calculatedBasic,
         basicSalary: basicPay,
         hra: hraPay,
         allowances: allowancesPay,

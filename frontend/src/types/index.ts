@@ -932,7 +932,8 @@ export type StaffRoleCategory =
   | 'TECHNICAL'
   | 'ACCOUNTS_ADMIN'
   | 'SUPPORT_STAFF'
-  | 'SITE_OPS';
+  | 'SITE_OPS'
+  | (string & {});
 
 export interface OfficeStaff {
   id: string;
